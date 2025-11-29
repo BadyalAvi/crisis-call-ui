@@ -1,26 +1,173 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* ------------------------------
+  GLOBAL SYSTEM & TYPOGRAPHY 
+--------------------------------*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-slate-950 text-slate-100 antialiased;
+}
+
+html,
+body {
+  scroll-behavior: smooth;
+}
+
+/* Text Selection Glow */
+::selection {
+  @apply bg-red-500/40 text-white;
+}
+
+/* ------------------------------
+  GLASSMORPHISM & UI ELEMENTS
+--------------------------------*/
+.glass-card {
+  @apply bg-slate-900/70 border border-slate-700/40 backdrop-blur-2xl rounded-3xl shadow-xl shadow-black/40;
+}
+
+/* Gradient Title Text */
+.gradient-text {
+  background: linear-gradient(to right, #38bdf8, #a855f7, #f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Floating card hover effect */
+.glass-card:hover {
+  @apply border-slate-500/40 scale-[1.015] transition-all duration-300;
+}
+
+/* ------------------------------
+  CUSTOM SCROLLBAR
+--------------------------------*/
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* ------------------------------
+  ANIMATION ENGINE
+--------------------------------*/
+
+/* Page Fade In */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.9s ease both;
+}
+
+/* Slow Bubble Float */
+@keyframes bubble-slow {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-20px, 25px) scale(1.05);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.animate-bubble-slow {
+  animation: bubble-slow 14s ease-in-out infinite;
+}
+
+/* Medium Floating */
+@keyframes bubble-medium {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(20px, -15px) scale(1.1);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.animate-bubble-medium {
+  animation: bubble-medium 10s ease-in-out infinite;
+}
+
+/* Fast and Tense */
+@keyframes bubble-fast {
+  0% {
+    transform: translate(-10px, 0) scale(1);
+  }
+  50% {
+    transform: translate(10px, -10px) scale(1.08);
+  }
+  100% {
+    transform: translate(-10px, 0) scale(1);
+  }
+}
+
+.animate-bubble-fast {
+  animation: bubble-fast 6s ease-in-out infinite;
+}
+
+/* Pulse for Panic State */
+@keyframes panicPulse {
+  0% {
+    opacity: .8;
+    filter: drop-shadow(0 0 8px rgba(239, 68, 68, .4));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 20px rgba(239, 68, 68, .8));
+  }
+  100% {
+    opacity: .8;
+    filter: drop-shadow(0 0 8px rgba(239, 68, 68, .4));
+  }
+}
+
+.panic-pulse {
+  animation: panicPulse 0.8s ease-in-out infinite;
+}
+
+/* Waveform animation jitter */
+.wave-shake {
+  animation: waveShake 150ms infinite alternate;
+}
+
+@keyframes waveShake {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+/* Smooth hover scaling */
+.hover-scale {
+  @apply transition-transform duration-300 ease-out hover:scale-[1.04];
 }
